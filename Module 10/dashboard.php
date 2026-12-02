@@ -22,7 +22,7 @@ include_once("connection.php");
 $sql="select * from user ";
 $getuser=$conn->prepare($sql);
 $getuser->execute();
-$user=$getuser->fetchAll();
+$users=$getuser->fetchAll();
 ?>
 
 <h2>Users</h2>
@@ -36,7 +36,7 @@ $user=$getuser->fetchAll();
 
     </tr>
     <?php
-    foreach($user as $user){
+    foreach($users as $user){
         echo "<tr>";
         echo "<td>". $user['id']. "</td>";
         echo "<td>". $user['username']. "</td>";
