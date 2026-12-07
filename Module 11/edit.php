@@ -1,8 +1,8 @@
 <?php
 
+include_once ('connection.php');
 
-include_once("connection.php");
-$id=$_GET["id"];
+$id=$_GET['id'];
 $sql="select * from user where id=:id";
 $sqlQuery=$conn->prepare($sql);
 $sqlQuery->bindParam(':id',$id);
@@ -10,34 +10,29 @@ $sqlQuery->execute();
 $data=$sqlQuery->fetch();
 
 if(!$data){
-    die("User not found . <a href -'dashboard.php</a>'");
+    die("User not found . <a href ='dashboard.php'>Dashboard</a>");
 }
+?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MODULE 9 </title>
+    <title>Document</title>
 </head>
 <body>
 
-    <h2>edit user</h2>
-    
+    <h2>edit users</h2>
 <form method="post" action="Update.php">
-    <input type ="hidden" name="id" value="<?-$data["id"]?>">
-
-    
-    <input type="text" id="username" name="username">
-    <input type="password" id="password" name="password">
-    <input type="submit" name="submit" value="submit">
-    <a href="dashboard.php">dashboard</a>
-
+    <input type="hidden" name="id" value="<?=$data['id']?>">
+    <input type="text" name="username" value="<?=$data['username']?>">
+    <input type="password" name="password" value="<?=$data['password']?>">
+   <button type="submit" name="update">update</button>
 </form>
+
+ <a href="dashboard.php">Dashboad</a>
 
 </body>
 </html>
 
-
-
-?>
