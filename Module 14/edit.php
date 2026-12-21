@@ -2,6 +2,11 @@
 
 include_once ('connection.php');
 
+if(!isset($_SESSION['username'])){
+ header('Location:login.php');
+ exit;
+}
+
 $id=$_GET['id'];
 $sql="select * from user where id=:id";
 $sqlQuery=$conn->prepare($sql);

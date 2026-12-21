@@ -48,16 +48,18 @@ $users=$getuser->fetchAll();
                     <tr>
                     <td><?php $user['id']?> </td>
                     <td><?php $user['username']?>. </td>;
-                    echo "<td>". $user['password']. "</td>";
-                    <td>
-                        <a class="btn btn-primary" href="edit.php?id=<?php echo $user['id'];?> ">Update </a>;
-                    echo "<td><a href='delete.php?id=". $user['id'] . "'onclick='return confirm(\"delete this user ?\")'>Delete</a></td>";
+                    
+                        <td>
+                            <a class="btn btn-primary" href="edit.php?id=<?php echo $user['id'];?> ">Update </a>;
+                            <a class="btn btn-danger" href="delete.php?id=<?php echo $user['id'];?>"onclick="return confirm('delete this user ?')">Delete</a>;
+                        </td>
+                    </tr>
+                <?php } ?>
+                    
+                
 
-                    echo "</tr>";
-                }
 
-
-                ?>
+                
 
 
 
@@ -67,6 +69,7 @@ $users=$getuser->fetchAll();
 
             </div>
             </div>
+            <?php include('header.php');?>
 
 
     

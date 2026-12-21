@@ -1,1 +1,3 @@
-<script src="js/bootstrap.js"></script>
+<script include="js/bootstrap.js"></script>
+</body>
+</html>
