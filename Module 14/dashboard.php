@@ -2,7 +2,7 @@
 include_once("connection.php");
 
 if(!isset($_SESSION['username'])){
- header('Location:login.php');
+ header('Location:ProductLogin.php');
  exit;
 }
 
@@ -15,7 +15,7 @@ $users=$getuser->fetchAll();
 <?php include('header.php');?>
 
 <nav class="navbar navbar-dark bg-dark p-3">
-    <a href= "dashboard.php" class="navbar-brand">Welcome, <?php $_SESSION['username'];?></a>
+    <a href= "dashboard.php" class="navbar-brand">Welcome, <?php echo $_SESSION['username'];?></a>
     <a href="logout.php" class="text-white">LOGOUT
 </nav>
 
@@ -27,31 +27,36 @@ $users=$getuser->fetchAll();
                 <a href="dashboard.php" class="nav-link">Dashboard</a>
             </li>
             <li>
-                <a href="index.php" class="nav-link">Add user</a>
+                <a href="index.php" class="nav-link">Add product</a>
             </li>
 
         </ul>
         </div>
    
          <div class="col-md-10 p-3">
-        <h2>Users</h2>
-
+        <h2>Products</h2>
             <table>
                 <tr>
                     <th>id</th>
-                    <th>username</th>
-                    <th>password</th>
+                    <th>title</th>
+                    <th>description</th>
+                    <th>price</th>
+                    <th>quantity</th>
+                
 
 
                 </tr>
                 <?php foreach($users as $user){?>
                     <tr>
-                    <td><?php $user['id']?> </td>
-                    <td><?php $user['username']?>. </td>;
+                    <td><?php echo $user['id']?> </td>
+                    <td><?php echo $user['title']?></td>
+                    <td><?php echo $user['description']?></td>
+                    <td><?php echo $user['price']?></td>
+                    <td><?php echo $user['quantity']?></td>
                     
                         <td>
-                            <a class="btn btn-primary" href="edit.php?id=<?php echo $user['id'];?> ">Update </a>;
-                            <a class="btn btn-danger" href="delete.php?id=<?php echo $user['id'];?>"onclick="return confirm('delete this user ?')">Delete</a>;
+                            <a class="btn btn-primary" href="edit.php?id=<?php echo $user['id'];?> ">Update </a>
+                            <a class="btn btn-danger" href="delete.php?id=<?php echo $user['id'];?>"onclick="return confirm('delete this user ?')">Delete</a>
                         </td>
                     </tr>
                 <?php } ?>
@@ -65,7 +70,7 @@ $users=$getuser->fetchAll();
 
             </table>
             <br>
-            <a href="index.php">add users</a>
+            <a href="ProductIndex.php">Add product</a>
 
             </div>
             </div>
